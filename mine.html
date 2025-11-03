@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Partner?</title>
+    <!-- Font Awesome for lovely icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #ffcccc, #ffe6e6);
+            color: #333;
+            text-align: center;
+            padding: 50px;
+            margin: 0;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        img {
+            max-width: 300px; /* Adjust size as needed */
+            height: auto;
+            border-radius: 10px; /* Soft edges */
+            border: 2px solid #ff69b4; /* Pink border for romance */
+            margin-bottom: 20px; /* Space below image */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Subtle shadow */
+        }
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        button {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin: 10px;
+        }
+        button:hover {
+            background-color: #ff1493;
+        }
+        #proposal {
+            display: none;
+            font-size: 1.5em;
+            color: #d32f2f;
+            margin-top: 20px;
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        #buttons {
+            display: none;
+            margin-top: 20px;
+        }
+        #noButton {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hey Ms. Sannutha, I Have Something to Ask You <i class="fas fa-smile-heart" style="color: #ff69b4;"></i></h1>
+    <!-- Image added here: Using your provided file name -->
+    <img src="myimage.jpeg" alt="A special memory with you, Sannutha" style="width: 300px; border-radius: 15px; margin: 15px 0;">
+    <p>We've been friends in college for a while now, and hanging out with you always makes my day better <i class="fas fa-sun" style="color: #ffd700;"></i>. Your laugh, our inside jokes, and just being around you—it's all made me realize I have feelings for you that go beyond friendship <i class="fas fa-heart" style="color: #ff1493;"></i>. I hope this doesn't come as a surprise, and I'm excited to see what you think... And one more thing: after seeing all these things, please don't get angry with me, don't break our friendship, and don't stop talking to me <i class="fas fa-praying-hands" style="color: #4caf50;"></i>.</p>
+    <button onclick="showProposal()">Click Here to Find Out <i class="fas fa-magic" style="color: #ffffff;"></i></button>
+    <div id="proposal">
+        <p>Will you be my partner? <i class="fas fa-heartbeat" style="color: #d32f2f;"></i><br>
+            I love you from the bottom of my heart. I've hidden these feelings from you for many months, even in our college days...<br>
+            And one more thing: after seeing all these things, please don't stop talking to me. Please... <i class="fas fa-angel" style="color: #ff69b4;"></i></p>
+        <div id="buttons">
+            <button onclick="sayYes()">Yes <i class="fas fa-check-circle" style="color: #ffffff;"></i></button>
+            <button id="noButton" onmouseover="moveNoButton()">Can't Do It</button>
+        </div>
+    </div>
+    <div id="yesMessage" style="display: none; font-size: 1.5em; color: #4caf50; margin-top: 20px;">
+        <p>Yay! I knew you'd say yes! Let's celebrate! <i class="fas fa-fireworks" style="color: #ffd700;"></i><br>
+            Call me when I pick up your call—don't say hello, say "I LOVE YOU" <i class="fas fa-heart" style="color: #ff1493;"></i> ❤️❤️...</p>
+    </div>
+    <div id="finalNoMessage" style="display: none; font-size: 1.5em; color: #f44336; margin-top: 20px;">
+        <p>Okay, I understand. But please think about it... maybe we can talk? <i class="fas fa-sad-tear" style="color: #2196f3;"></i><br>
+            Please don't break our friendship and keep talking to me... <i class="fas fa-handshake" style="color: #4caf50;"></i></p>
+    </div>
+
+    <script>
+        let moveCount = 0;
+        const maxMoves = 4; // Number of times the button moves/changes
+
+        function showProposal() {
+            document.getElementById('proposal').style.display = 'block';
+            document.getElementById('buttons').style.display = 'block';
+        }
+
+        function sayYes() {
+            document.getElementById('buttons').style.display = 'none';
+            document.getElementById('yesMessage').style.display = 'block';
+        }
+
+        function moveNoButton() {
+            if (moveCount < maxMoves) {
+                const button = document.getElementById('noButton');
+                // Random position within the viewport
+                const x = Math.random() * (window.innerWidth - 200);
+                const y = Math.random() * (window.innerHeight - 100);
+                button.style.position = 'absolute';
+                button.style.left = x + 'px';
+                button.style.top = y + 'px';
+                
+                // Change text based on move count
+                const texts = [
+                    "Please Think It Once <i class='fas fa-thought-bubble'></i>",
+                    "Are You Sure? <i class='fas fa-question-circle'></i>",
+                    "Give It a Chance <i class='fas fa-seedling'></i>",
+                    "One More Thought? <i class='fas fa-lightbulb'></i>"
+                ];
+                button.innerHTML = texts[moveCount]; // Use innerHTML for icons
+                moveCount++;
+            } else {
+                // After max moves, allow clicking to show final message
+                document.getElementById('noButton').onclick = function() {
+                    document.getElementById('buttons').style.display = 'none';
+                    document.getElementById('finalNoMessage').style.display = 'block';
+                };
+            }
+        }
+    </script>
+</body>
+</html>
